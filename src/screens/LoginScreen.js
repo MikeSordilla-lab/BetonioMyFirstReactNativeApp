@@ -5,12 +5,13 @@ import { useAuth } from '../context/AuthContext';
 
 export default function LoginScreen({ navigation }) {
   const { login } = useAuth();
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const handleLogin = () => {
     login({
-      name: 'Betonio Student',
+      name: name.trim() || 'Student User',
       email: email.trim() || 'student@example.com',
     });
   };
@@ -26,6 +27,13 @@ export default function LoginScreen({ navigation }) {
             Welcome Back
           </Text>
           <Text style={styles.subtitle}>Sign in to access the bottom-tab app experience.</Text>
+          <TextInput
+            label="Username"
+            mode="outlined"
+            value={name}
+            onChangeText={setName}
+            style={styles.input}
+          />
           <TextInput
             label="Email"
             mode="outlined"
@@ -62,10 +70,13 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     justifyContent: 'center',
+    alignItems: 'center',
     padding: 20,
     backgroundColor: '#f6f7fb',
   },
   card: {
+    width: '100%',
+    maxWidth: 420,
     borderRadius: 24,
     padding: 24,
     backgroundColor: '#ffffff',

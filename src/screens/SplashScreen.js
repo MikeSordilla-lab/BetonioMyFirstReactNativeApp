@@ -1,10 +1,13 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { ActivityIndicator, Surface, Text } from 'react-native-paper';
+
+const splashImage = require('../../assets/images/library-book-reading-abstract-icon-or-emblem-vector.jpg');
 
 export default function SplashScreen() {
   return (
     <View style={styles.container}>
       <Surface style={styles.card} elevation={2}>
+        <Image source={splashImage} style={styles.image} resizeMode="contain" />
         <Text variant="headlineMedium" style={styles.title}>
           Betonio App
         </Text>
@@ -23,9 +26,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#f6f7fb',
   },
   card: {
+    alignItems: 'center',
     borderRadius: 24,
     padding: 28,
     backgroundColor: '#ffffff',
+  },
+  image: {
+    width: 220,
+    height: 220,
+    marginBottom: 16,
   },
   title: {
     textAlign: 'center',

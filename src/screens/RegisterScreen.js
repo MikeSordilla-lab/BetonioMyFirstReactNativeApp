@@ -68,10 +68,13 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     justifyContent: 'center',
+    alignItems: 'center',
     padding: 20,
     backgroundColor: '#f6f7fb',
   },
   card: {
+    width: '100%',
+    maxWidth: 420,
     borderRadius: 24,
     padding: 24,
     backgroundColor: '#ffffff',
